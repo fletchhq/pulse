@@ -76,9 +76,9 @@ func TestPinnedVersions(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, m := range regexp.MustCompile(`(?m)^\s*(github\.com/fletchhq/\S+)\s+(\S+)`).FindAllStringSubmatch(string(b), -1) {
-		want := "v0.2.1-0.20261205130124-ef193bd5a716"
+		want := "v0.3.0"
 		if m[1] == "github.com/fletchhq/sight" {
-			want = "v0.0.0-20261205130500-4b2fa21bc27f"
+			want = "v0.1.0"
 		}
 		if m[2] != want {
 			t.Errorf("go.mod pins %s at %s, want %s", m[1], m[2], want)
