@@ -1,0 +1,13 @@
+<section class={r.class()} aria-labelledby={r.headID()}>
+  <header class="card-head"><h2 class="card-title" id={r.headID()}>{r.Data.Title}</h2>{if r.Data.Href != ""}<a class="btn btn-sm" href={r.Data.Href}>{r.Data.LinkLabel}<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>{/if}</header>
+  {if len(r.Data.Rows) == 0}
+  <div class="empty"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-inbox"></use></svg><p>{r.Data.Empty}</p></div>
+  {else}
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr>{for i, c := range r.Data.Columns key i}<th scope="col" class:num={c.Numeric}>{c.Label}</th>{/for}</tr></thead>
+      <tbody>{for i, row := range r.Data.Rows key i}<tr>{for j, c := range row.Cells key j}<td class={c.class()} title={c.Title}>{if c.Href != ""}<a class="row-link" href={c.Href}>{c.Text}</a>{else}{c.Text}{/if}</td>{/for}</tr>{/for}</tbody>
+    </table>
+  </div>
+  {/if}
+</section>

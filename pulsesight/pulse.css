@@ -1,0 +1,46 @@
+/* Pulse for Sight: only what Sight's own classes do not cover. Colors come
+   from Sight's --admin-* tokens, so light and dark follow the panel. */
+.pulse-head { display: grid; gap: 14px; }
+a.seg-btn { text-decoration: none; }
+.pulse-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.pulse-tabs .tab { display: inline-flex; align-items: center; min-height: 26px; text-decoration: none; white-space: nowrap; }
+.pulse-tabs .tab:hover { color: var(--admin-ink); }
+.pulse-tabs .tab[aria-current="page"] { background: var(--admin-raised); color: var(--admin-ink); font-weight: 600; box-shadow: var(--admin-shadow-pop); }
+.pulse-tabs .tab:focus-visible { outline: 2px solid var(--admin-focus); outline-offset: -2px; }
+.pulse-note { color: var(--admin-muted); font-size: 12.5px; }
+.pulse-chart { padding: 12px 16px 14px; }
+.pulse-chart svg { display: block; width: 100%; height: auto; }
+.pulse-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.pulse-wide { grid-column: 1 / -1; }
+.pulse-card { min-width: 0; }
+.pulse-card .table td.mono { font-size: 13px; }
+.pulse-card:not(.pulse-wide) .table td:first-child { max-width: 240px; }
+.pulse-tone-danger { color: var(--admin-danger); font-weight: 600; }
+.pulse-exc-list { list-style: none; margin: 0; padding: 0; }
+.pulse-exc { display: grid; gap: 10px; padding: 16px; border-bottom: 1px solid var(--admin-hairline); min-width: 0; }
+.pulse-exc:last-child { border-bottom: 0; }
+.pulse-exc-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.pulse-exc-msg { margin: 0; flex: 1 1 280px; min-width: 0; font-weight: 550; overflow-wrap: anywhere; }
+.pulse-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+.pulse-meta div { display: grid; gap: 2px; }
+.pulse-meta dt { color: var(--admin-muted); font-size: 12px; }
+.pulse-meta dd { margin: 0; color: var(--admin-ink); }
+.pulse-loc { margin: 0; color: var(--admin-ink-2); font-size: 12.5px; overflow-wrap: anywhere; }
+.pulse-stack summary { cursor: pointer; color: var(--admin-ink-2); font-size: 13px; width: max-content; max-width: 100%; min-height: 24px; }
+.pulse-stack summary:focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 2px; border-radius: 3px; }
+.pulse-frames { margin: 8px 0 0; padding: 0; list-style: none; border: 1px solid var(--admin-hairline); border-radius: var(--admin-radius-sm); background: var(--admin-sunken); overflow-x: auto; }
+.pulse-frames li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 6px 10px; border-bottom: 1px solid var(--admin-hairline); color: var(--admin-muted); font-size: 12px; }
+.pulse-frames li:last-child { border-bottom: 0; }
+.pulse-frames li.is-app { color: var(--admin-ink); background: var(--admin-raised); }
+.pulse-fn { overflow-wrap: anywhere; }
+.pulse-file { grid-column: 1; overflow-wrap: anywhere; }
+.pulse-tag { grid-column: 2; grid-row: 1; align-self: start; padding: 0 6px; border: 1px solid var(--admin-hairline-strong); border-radius: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--admin-ink-2); }
+@media (max-width: 900px) {
+  .pulse-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .widget-grid.pulse-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pulse-kpis p.widget-value { font-size: 21px; }
+  .pulse-windows { width: 100%; }
+  .pulse-windows .seg-btn { flex: 1; }
+}

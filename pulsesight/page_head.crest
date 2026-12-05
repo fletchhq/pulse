@@ -1,0 +1,10 @@
+<div class="pulse-head">
+  <header class="page-head">
+    <div class="page-heading">
+      <h1>{p.Data.Title}</h1>
+      <p class="lead">{p.Data.Lead}</p>
+    </div>
+    <nav class="segmented pulse-windows" aria-label="Time window">{for _, w := range p.Data.Windows key w.Label}<a class="seg-btn" class:active={w.Current} href={w.Href} aria-current={w.aria()}>{w.Label}</a>{/for}</nav>
+  </header>
+  <nav class="tabs pulse-tabs" aria-label="Pulse sections">{for _, t := range p.Data.Tabs key t.Label}<a class="tab" href={t.Href} aria-current={t.aria()}>{t.Label}</a>{/for}</nav>
+</div>

@@ -1,0 +1,42 @@
+<section class="page pulse">
+  <PageHead Data={v.Head} />
+  {if v.Error != ""}<div class="alert alert-danger" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-circle-alert"></use></svg><p>{v.Error}</p></div>{/if}
+  {if len(v.KPIs) > 0}<div class="widget-grid pulse-kpis">{for _, w := range v.KPIs key w.Key}<ui.Widget Data={w} />{/for}</div>{/if}
+  {if v.Trend.Chart != nil}
+  <section class="card pulse-trend" aria-labelledby="pulse-trend-title">
+    <header class="card-head"><h2 class="card-title" id="pulse-trend-title">{v.Trend.Title}</h2><span class="pulse-note mono">{v.Trend.Note}</span></header>
+    <div class="pulse-chart"><ui.Chart Body={v.Trend.Chart} /></div>
+  </section>
+  {/if}
+  {if len(v.Panels) > 0}<div class="pulse-grid">{for _, p := range v.Panels key p.Key}<RankCard Data={p} />{/for}</div>{/if}
+  {if v.ShowExceptions}
+  <section class="card" aria-labelledby="pulse-exc-title">
+    <header class="card-head"><h2 class="card-title" id="pulse-exc-title">Exception groups</h2></header>
+    {if len(v.Exceptions) == 0}
+    <div class="empty"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-check"></use></svg><p>No exceptions in this window.</p></div>
+    {else}
+    <ul class="pulse-exc-list">
+      {for _, e := range v.Exceptions key e.Fingerprint}
+      <li class="pulse-exc">
+        <div class="pulse-exc-head"><span class="badge tone-danger"><span class="badge-dot"></span>{e.Type}</span><p class="pulse-exc-msg">{e.Message}</p></div>
+        <dl class="pulse-meta">
+          <div><dt>In window</dt><dd class="mono">{e.Total}</dd></div>
+          <div><dt>Rate</dt><dd class="mono">{e.Rate}</dd></div>
+          <div><dt>All time</dt><dd class="mono">{e.AllTime}</dd></div>
+          <div><dt>First seen</dt><dd class="mono" title={e.FirstTitle}>{e.FirstSeen}</dd></div>
+          <div><dt>Last seen</dt><dd class="mono" title={e.LastTitle}>{e.LastSeen}</dd></div>
+        </dl>
+        <p class="pulse-loc mono">{e.Location}</p>
+        {if len(e.Frames) > 0}
+        <details class="pulse-stack">
+          <summary>{e.summary()}</summary>
+          <ol class="pulse-frames">{for i, f := range e.Frames key i}<li class:is-app={f.App}><span class="pulse-fn mono">{f.Func}</span><span class="pulse-file mono">{f.Loc}</span>{if f.App}<span class="pulse-tag">app</span>{/if}</li>{/for}</ol>
+        </details>
+        {/if}
+      </li>
+      {/for}
+    </ul>
+    {/if}
+  </section>
+  {/if}
+</section>
