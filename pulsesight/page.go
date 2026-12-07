@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fletchhq/fletch/crest"
-	"github.com/fletchhq/fletch/live"
-	"github.com/fletchhq/pulse"
-	"github.com/fletchhq/sight/ui"
+	"fletch.page/crest"
+	"fletch.page/live"
+	"fletch.page/pulse"
+	"fletch.page/sight/ui"
 )
 
 // Link is one entry of the window selector or the section tabs.

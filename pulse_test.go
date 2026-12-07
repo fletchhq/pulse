@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fletchhq/pulse"
+	"fletch.page/pulse"
 )
 
 var t0 = time.Date(2026, 12, 5, 12, 30, 15, 0, time.UTC)

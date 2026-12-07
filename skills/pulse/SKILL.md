@@ -1,11 +1,11 @@
 ---
 name: pulse
-description: "Use when wiring, configuring, or debugging github.com/fletchhq/pulse telemetry collectors, stores, or the pulsesight Sight plugin."
+description: "Use when wiring, configuring, or debugging fletch.page/pulse telemetry collectors, stores, or the pulsesight Sight plugin."
 ---
 
 # Pulse
 
-Reference: `docs/pulse.md`. Module: `github.com/fletchhq/pulse` (single module, `CGO_ENABLED=0`, stdlib-only core).
+Reference: `docs/pulse.md`. Module: `fletch.page/pulse` (single module, `CGO_ENABLED=0`, stdlib-only core).
 
 ## Wiring Rules
 
@@ -17,7 +17,7 @@ Reference: `docs/pulse.md`. Module: `github.com/fletchhq/pulse` (single module, 
 
 2. **Storage**
    - Use `pulse.NewMemoryStore(...)` for dev, tests, or ephemeral setups.
-   - Use `github.com/fletchhq/pulse/nock` for persistent SQLite/Postgres rollups: call `pulsenock.Migrate(ctx, db, opts...)` before `pulsenock.New(db, opts...)`.
+   - Use `fletch.page/pulse/nock` for persistent SQLite/Postgres rollups: call `pulsenock.Migrate(ctx, db, opts...)` before `pulsenock.New(db, opts...)`.
    - Register `pulsenock.PruneJob(store)` on Quiver and schedule `pulsenock.PruneArgs` so rollup tables stay pruned.
    - Verify any custom `pulse.Store` with `pulsetest.StoreContract(t, newStore)`.
 

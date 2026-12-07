@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	fquiver "github.com/fletchhq/fletch/quiver"
-	"github.com/fletchhq/pulse"
-	pulsequiver "github.com/fletchhq/pulse/quiver"
+	"fletch.page/pulse"
+	pulsequiver "fletch.page/pulse/quiver"
+	fquiver "fletch.page/quiver"
 )
 
 func TestMiddlewareRecordsJobs(t *testing.T) {

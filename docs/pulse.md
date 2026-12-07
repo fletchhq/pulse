@@ -1,19 +1,19 @@
 # Pulse
 
-`github.com/fletchhq/pulse` is an opt-in production telemetry and health dashboard for Go and Fletch applications, built in the spirit of Laravel Pulse and mounted as a `sight.Plugin`. Everything lives in a single `CGO_ENABLED=0` Go module with a stdlib-only core.
+`fletch.page/pulse` is an opt-in production telemetry and health dashboard for Go and Fletch applications, built in the spirit of Laravel Pulse and mounted as a `sight.Plugin`. Everything lives in a single `CGO_ENABLED=0` Go module with a stdlib-only core.
 
 ## Packages
 
 | Package | Dependencies | What it provides |
 | --- | --- | --- |
-| `github.com/fletchhq/pulse` | stdlib only | `Recorder`, HTTP/SQL/job/cache/outbound/exception/runtime collectors, `Store`, `MemoryStore`, 16-bin `Histogram`, time windows, `LoadOverview`. |
-| `github.com/fletchhq/pulse/nock` | `fletch/nock` (no DB drivers) | SQLite and Postgres rollup store (`New`, `Migrate`), `QueryObserver`, and Quiver retention pruning (`PruneJob`, `PruneArgs`). |
-| `github.com/fletchhq/pulse/quiver` | `fletch/quiver` | Job middleware (`Middleware`) and queue-depth sampler (`SampleDepth`). |
-| `github.com/fletchhq/pulse/pulsesight` | `sight` | `sight.Plugin` (`PluginID() == "pulse"`), ProGrade Crest UI views, overview widgets, and stylesheet handler. |
-| `github.com/fletchhq/pulse/pulsetest` | stdlib only | `StoreContract(t, newStore)` reusable contract test suite for custom `Store` backends. |
+| `fletch.page/pulse` | stdlib only | `Recorder`, HTTP/SQL/job/cache/outbound/exception/runtime collectors, `Store`, `MemoryStore`, 16-bin `Histogram`, time windows, `LoadOverview`. |
+| `fletch.page/pulse/nock` | `fletch/nock` (no DB drivers) | SQLite and Postgres rollup store (`New`, `Migrate`), `QueryObserver`, and Quiver retention pruning (`PruneJob`, `PruneArgs`). |
+| `fletch.page/pulse/quiver` | `fletch/quiver` | Job middleware (`Middleware`) and queue-depth sampler (`SampleDepth`). |
+| `fletch.page/pulse/pulsesight` | `sight` | `sight.Plugin` (`PluginID() == "pulse"`), ProGrade Crest UI views, overview widgets, and stylesheet handler. |
+| `fletch.page/pulse/pulsetest` | stdlib only | `StoreContract(t, newStore)` reusable contract test suite for custom `Store` backends. |
 | `examples/demo` | local module | Runnable Sight + Pulse server with synthetic traffic. |
 
-Adding `github.com/fletchhq/pulse` to a Fletch app's `go.mod` enables `fletch ax sync` and `fletch docs` to discover `docs/pulse.md` and `skills/pulse/SKILL.md` automatically.
+Adding `fletch.page/pulse` to a Fletch app's `go.mod` enables `fletch ax sync` and `fletch docs` to discover `docs/pulse.md` and `skills/pulse/SKILL.md` automatically.
 
 ## Recorder and Lifecycle
 
@@ -67,7 +67,7 @@ For manual query instrumentation outside Nock, call `rec.RecordQuery(ctx, sql, d
 
 ### Quiver Jobs and Queues
 
-Import `github.com/fletchhq/pulse/quiver` (aliased as `pulsequiver` when needed alongside `fletch/quiver`):
+Import `fletch.page/pulse/quiver` (aliased as `pulsequiver` when needed alongside `fletch/quiver`):
 
 - `pulsequiver.Middleware(rec)` returns a `fquiver.Middleware` that records job duration and failures.
 - `pulsequiver.SampleDepth(ctx, rec, interval, fn)` periodically records queue depth on a background loop.
@@ -116,7 +116,7 @@ Options:
 
 ### SQLite and Postgres (`pulse/nock`)
 
-`github.com/fletchhq/pulse/nock` persists rollups, slow entries, and grouped exceptions through `fletch/nock` (`fnock.Executor`) without importing any database driver directly.
+`fletch.page/pulse/nock` persists rollups, slow entries, and grouped exceptions through `fletch/nock` (`fnock.Executor`) without importing any database driver directly.
 
 ```go
 package telemetry
@@ -124,8 +124,8 @@ package telemetry
 import (
 	"context"
 
-	fnock "github.com/fletchhq/fletch/nock"
-	pulsenock "github.com/fletchhq/pulse/nock"
+	fnock "fletch.page/nock"
+	pulsenock "fletch.page/pulse/nock"
 )
 
 func OpenStore(ctx context.Context, db fnock.Executor) (*pulsenock.Store, error) {
@@ -144,7 +144,7 @@ func OpenStore(ctx context.Context, db fnock.Executor) (*pulsenock.Store, error)
 
 ### Custom Stores and Contract Testing
 
-Any backend implementing `pulse.Store` can be verified with the stdlib-only contract suite in `github.com/fletchhq/pulse/pulsetest`:
+Any backend implementing `pulse.Store` can be verified with the stdlib-only contract suite in `fletch.page/pulse/pulsetest`:
 
 ```go
 pulsetest.StoreContract(t, newStore)
@@ -159,7 +159,7 @@ pulsetest.StoreContract(t, newStore)
 
 ## Sight Dashboard (`pulse/pulsesight`)
 
-`github.com/fletchhq/pulse/pulsesight` exposes Pulse as a `sight.Plugin` with `PluginID() == "pulse"`.
+`fletch.page/pulse/pulsesight` exposes Pulse as a `sight.Plugin` with `PluginID() == "pulse"`.
 
 ### Wiring
 

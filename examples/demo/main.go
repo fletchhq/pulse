@@ -22,11 +22,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/fletchhq/fletch/auth"
-	"github.com/fletchhq/fletch/auth/rbac"
-	"github.com/fletchhq/pulse"
-	"github.com/fletchhq/pulse/pulsesight"
-	"github.com/fletchhq/sight"
+	"fletch.page/auth"
+	"fletch.page/auth/rbac"
+	"fletch.page/pulse"
+	"fletch.page/pulse/pulsesight"
+	"fletch.page/sight"
 )
 
 type demoAuth struct{}

@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/fletchhq/sight"
+	"fletch.page/sight"
 )
 
 func fmtCount(n int64) string { return sight.FormatCount(n) }

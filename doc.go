@@ -17,8 +17,8 @@
 // the real traffic. Slow requests, slow queries, slow jobs, slow outbound
 // calls, and exceptions are always kept, whatever the sample rate.
 //
-// The package depends on the standard library only. github.com/fletchhq/pulse/nock
-// persists rollups in SQLite or Postgres, github.com/fletchhq/pulse/quiver
-// records Quiver jobs, and github.com/fletchhq/pulse/pulsesight shows them
+// The package depends on the standard library only. fletch.page/pulse/nock
+// persists rollups in SQLite or Postgres, fletch.page/pulse/quiver
+// records Quiver jobs, and fletch.page/pulse/pulsesight shows them
 // in a Sight admin panel.
 package pulse

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fletchhq/pulse"
+	"fletch.page/pulse"
 )
 
 // StoreContract runs the pulse.Store contract against stores made by

@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
-	fnock "github.com/fletchhq/fletch/nock"
-	"github.com/fletchhq/pulse"
+	fnock "fletch.page/nock"
+	"fletch.page/pulse"
 )
 
 // Option configures a Store.

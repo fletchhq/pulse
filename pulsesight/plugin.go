@@ -16,10 +16,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/fletchhq/fletch/auth/rbac"
-	"github.com/fletchhq/fletch/live"
-	"github.com/fletchhq/pulse"
-	"github.com/fletchhq/sight"
+	"fletch.page/auth/rbac"
+	"fletch.page/live"
+	"fletch.page/pulse"
+	"fletch.page/sight"
 )
 
 // StylesheetPath is where StylesheetHandler is expected by default.

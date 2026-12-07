@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fletchhq/fletch/auth/rbac"
-	"github.com/fletchhq/pulse"
-	"github.com/fletchhq/pulse/pulsesight"
-	"github.com/fletchhq/sight"
-	"github.com/fletchhq/sight/sighttest"
+	"fletch.page/auth/rbac"
+	"fletch.page/pulse"
+	"fletch.page/pulse/pulsesight"
+	"fletch.page/sight"
+	"fletch.page/sight/sighttest"
 )
 
 var now = time.Date(2026, 12, 5, 12, 30, 0, 0, time.UTC)

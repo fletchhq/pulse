@@ -92,7 +92,7 @@ func WithMaxEntries(n int) Option {
 
 // WithFrameworkPackages adds import-path prefixes whose stack frames are
 // framework frames rather than application frames, besides the standard
-// library and github.com/fletchhq.
+// library and fletch.page.
 func WithFrameworkPackages(prefixes ...string) Option {
 	return func(c *config) { c.framework = append(c.framework, prefixes...) }
 }

@@ -70,7 +70,7 @@ func errorType(err error) string {
 	return "error"
 }
 
-var defaultFramework = []string{"runtime.", "runtime/", "net/http.", "testing.", "reflect.", "github.com/fletchhq/", "golang.org/x/", "internal/", "sync.", "database/sql."}
+var defaultFramework = []string{"runtime.", "runtime/", "net/http.", "testing.", "reflect.", "fletch.page/", "golang.org/x/", "internal/", "sync.", "database/sql."}
 
 func isFramework(fn string, extra []string) bool {
 	for _, p := range defaultFramework {
@@ -124,7 +124,7 @@ func parseStack(stack []byte, framework []string) []Frame {
 		if j := strings.LastIndexByte(fn, '('); j > 0 {
 			fn = fn[:j]
 		}
-		if strings.HasPrefix(fn, "github.com/fletchhq/pulse.") || strings.HasPrefix(fn, "runtime/debug.Stack") || fn == "panic" {
+		if strings.HasPrefix(fn, "fletch.page/pulse.") || strings.HasPrefix(fn, "runtime/debug.Stack") || fn == "panic" {
 			continue
 		}
 		file, line := parseLoc(string(bytes.TrimSpace(loc)))

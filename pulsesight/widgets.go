@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/fletchhq/pulse"
-	"github.com/fletchhq/sight"
+	"fletch.page/pulse"
+	"fletch.page/sight"
 )
 
 // widgets are the metrics Pulse places on the panel's dashboard.

@@ -1,28 +1,28 @@
-module github.com/fletchhq/pulse
+module fletch.page/pulse
 
 go 1.27
 
 require (
+	fletch.page/auth v0.5.0
+	fletch.page/auth/rbac v0.5.0
+	fletch.page/crest v0.5.0
+	fletch.page/live v0.5.0
+	fletch.page/nock v0.5.0
+	fletch.page/nock/sqlite v0.5.0
+	fletch.page/quiver v0.5.0
+	fletch.page/sight v0.4.0
 	github.com/coder/websocket v1.8.15
-	github.com/fletchhq/fletch/auth v0.3.0
-	github.com/fletchhq/fletch/auth/rbac v0.3.0
-	github.com/fletchhq/fletch/crest v0.3.0
-	github.com/fletchhq/fletch/live v0.3.0
-	github.com/fletchhq/fletch/nock v0.3.0
-	github.com/fletchhq/fletch/nock/sqlite v0.3.0
-	github.com/fletchhq/fletch/quiver v0.3.0
-	github.com/fletchhq/sight v0.1.0
 	github.com/jackc/pgx/v5 v5.13.0
 )
 
 require (
+	fletch.page/alpine v0.5.0 // indirect
+	fletch.page/audit v0.5.0 // indirect
+	fletch.page/images v0.5.0 // indirect
+	fletch.page/pubsub v0.5.0 // indirect
+	fletch.page/router v0.5.0 // indirect
+	fletch.page/storage v0.5.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
-	github.com/fletchhq/fletch/alpine v0.3.0 // indirect
-	github.com/fletchhq/fletch/audit v0.3.0 // indirect
-	github.com/fletchhq/fletch/images v0.3.0 // indirect
-	github.com/fletchhq/fletch/pubsub v0.3.0 // indirect
-	github.com/fletchhq/fletch/router v0.3.0 // indirect
-	github.com/fletchhq/fletch/storage v0.3.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect

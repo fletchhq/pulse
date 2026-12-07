@@ -5,20 +5,20 @@ Opt-in production telemetry and health dashboard for Go and Fletch applications,
 ## Install
 
 ```bash
-go get github.com/fletchhq/pulse
+go get fletch.page/pulse
 ```
 
-Adding `github.com/fletchhq/pulse` to a Fletch app's `go.mod` lets `fletch ax sync` and `fletch docs` auto-discover `docs/pulse.md` and `skills/pulse/SKILL.md`.
+Adding `fletch.page/pulse` to a Fletch app's `go.mod` lets `fletch ax sync` and `fletch docs` auto-discover `docs/pulse.md` and `skills/pulse/SKILL.md`.
 
 ## Packages
 
 | Package | Purpose |
 | --- | --- |
-| `github.com/fletchhq/pulse` | Stdlib-only `Recorder`, collectors, `Store`, `MemoryStore`, 16-bin `Histogram`, time windows, and `LoadOverview`. |
-| `github.com/fletchhq/pulse/nock` | SQLite and Postgres rollup store on `fletch/nock` (no direct DB driver imports), query observer, and Quiver pruning job. |
-| `github.com/fletchhq/pulse/quiver` | `fletch/quiver` job execution middleware and queue-depth sampler. |
-| `github.com/fletchhq/pulse/pulsesight` | `sight.Plugin` and Crest dashboard UI (ProGrade light/dark theme, strict `@alpinejs/csp`). |
-| `github.com/fletchhq/pulse/pulsetest` | Stdlib-only `StoreContract` suite for verifying custom `pulse.Store` implementations. |
+| `fletch.page/pulse` | Stdlib-only `Recorder`, collectors, `Store`, `MemoryStore`, 16-bin `Histogram`, time windows, and `LoadOverview`. |
+| `fletch.page/pulse/nock` | SQLite and Postgres rollup store on `fletch/nock` (no direct DB driver imports), query observer, and Quiver pruning job. |
+| `fletch.page/pulse/quiver` | `fletch/quiver` job execution middleware and queue-depth sampler. |
+| `fletch.page/pulse/pulsesight` | `sight.Plugin` and Crest dashboard UI (ProGrade light/dark theme, strict `@alpinejs/csp`). |
+| `fletch.page/pulse/pulsetest` | Stdlib-only `StoreContract` suite for verifying custom `pulse.Store` implementations. |
 | `examples/demo` | Runnable Sight + Pulse demo server with a synthetic traffic generator. |
 
 ## Quickstart
@@ -31,8 +31,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/fletchhq/pulse"
-	"github.com/fletchhq/pulse/pulsesight"
+	"fletch.page/pulse"
+	"fletch.page/pulse/pulsesight"
 )
 
 func setupPulse(ctx context.Context, mux *http.ServeMux) (*pulse.Recorder, func() error) {

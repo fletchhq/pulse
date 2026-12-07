@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	fnock "github.com/fletchhq/fletch/nock"
-	"github.com/fletchhq/fletch/nock/sqlite"
-	"github.com/fletchhq/fletch/quiver"
-	"github.com/fletchhq/pulse"
-	pulsenock "github.com/fletchhq/pulse/nock"
-	"github.com/fletchhq/pulse/pulsetest"
+	fnock "fletch.page/nock"
+	"fletch.page/nock/sqlite"
+	"fletch.page/pulse"
+	pulsenock "fletch.page/pulse/nock"
+	"fletch.page/pulse/pulsetest"
+	"fletch.page/quiver"
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 

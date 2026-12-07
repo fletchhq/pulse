@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/fletchhq/fletch/crest"
+	"fletch.page/crest"
 )
 
 const (

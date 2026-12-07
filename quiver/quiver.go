@@ -7,8 +7,8 @@ import (
 	"context"
 	"time"
 
-	fquiver "github.com/fletchhq/fletch/quiver"
-	"github.com/fletchhq/pulse"
+	"fletch.page/pulse"
+	fquiver "fletch.page/quiver"
 )
 
 // Middleware records every job run: its queue, kind, duration, and

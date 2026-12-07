@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	fnock "github.com/fletchhq/fletch/nock"
-	"github.com/fletchhq/fletch/quiver"
-	"github.com/fletchhq/pulse"
+	fnock "fletch.page/nock"
+	"fletch.page/pulse"
+	"fletch.page/quiver"
 )
 
 // QueryObserver records every statement a Nock database runs with

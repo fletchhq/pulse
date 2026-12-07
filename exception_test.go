@@ -12,7 +12,7 @@ import (
 const sampleStack = `goroutine 7 [running]:
 runtime/debug.Stack()
 	/usr/local/go/src/runtime/debug/stack.go:26 +0x5e
-github.com/fletchhq/pulse.HTTPMiddleware.func1.1.1()
+fletch.page/pulse.HTTPMiddleware.func1.1.1()
 	/src/pulse/http.go:60 +0x1a
 panic({0x1027f8a40?, 0x10289c2f0?})
 	/usr/local/go/src/runtime/panic.go:791 +0x124
@@ -22,8 +22,8 @@ example.com/shop/orders.Handler.func1({0x1028a0c50, 0x1400019e0e0}, 0x140001b400
 	/src/shop/orders/http.go:31 +0x44
 net/http.HandlerFunc.ServeHTTP(0x1400011c0c0, {0x1028a0c50, 0x1400019e0e0}, 0x140001b4000)
 	/usr/local/go/src/net/http/server.go:2294 +0x38
-github.com/fletchhq/fletch/router.(*Router).ServeHTTP(0x1400010e000, {0x1028a0c50, 0x1400019e0e0}, 0x140001b4000)
-	/go/pkg/mod/github.com/fletchhq/fletch/router@v0.2.0/router.go:120 +0x88
+fletch.page/router.(*Router).ServeHTTP(0x1400010e000, {0x1028a0c50, 0x1400019e0e0}, 0x140001b4000)
+	/go/pkg/mod/fletch.page/router@v0.5.0/router.go:120 +0x88
 main.main()
 	/src/shop/main.go:12 +0x20
 created by net/http.(*Server).Serve in goroutine 1
@@ -36,7 +36,7 @@ func TestParseStackMarksApplicationFrames(t *testing.T) {
 		{Func: "example.com/shop/orders.(*Service).Refund", File: "/src/shop/orders/service.go", Line: 88, App: true},
 		{Func: "example.com/shop/orders.Handler.func1", File: "/src/shop/orders/http.go", Line: 31, App: true},
 		{Func: "net/http.HandlerFunc.ServeHTTP", File: "/usr/local/go/src/net/http/server.go", Line: 2294},
-		{Func: "github.com/fletchhq/fletch/router.(*Router).ServeHTTP", File: "/go/pkg/mod/github.com/fletchhq/fletch/router@v0.2.0/router.go", Line: 120},
+		{Func: "fletch.page/router.(*Router).ServeHTTP", File: "/go/pkg/mod/fletch.page/router@v0.5.0/router.go", Line: 120},
 		{Func: "main.main", File: "/src/shop/main.go", Line: 12, App: true},
 	}
 	if len(frames) != len(want) {

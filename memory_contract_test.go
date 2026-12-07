@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fletchhq/pulse"
-	"github.com/fletchhq/pulse/pulsetest"
+	"fletch.page/pulse"
+	"fletch.page/pulse/pulsetest"
 )
 
 func TestMemoryStoreContract(t *testing.T) {

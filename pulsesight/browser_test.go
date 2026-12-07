@@ -16,9 +16,9 @@ import (
 	"testing"
 	"time"
 
+	"fletch.page/pulse/pulsesight"
+	"fletch.page/sight/sighttest"
 	"github.com/coder/websocket"
-	"github.com/fletchhq/pulse/pulsesight"
-	"github.com/fletchhq/sight/sighttest"
 )
 
 // TestBrowser opens every Pulse page in headless Chrome, in the light and
